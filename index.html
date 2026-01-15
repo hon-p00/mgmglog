@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>mgmglog</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- ログイン画面 -->
+      
+      <div id="login-view" class="view">
+        <div class="login-card">
+          <h1>ログイン / 新規登録</h1>
+          <form id="login-form">
+            <div class="input-group">
+              <label for="user-id">ユーザーID（メールアドレス）</label>
+              <input type="email" id="user-id" placeholder="example@mail.com" required>
+              <small style="color: #666;">※有効なメールアドレスを入力してください</small>
+            </div>
+            
+            <div class="input-group">
+              <label for="password">パスワード</label>
+              <input type="password" id="password" placeholder="6文字以上のパスワード" required minlength="6">
+              <small style="color: #666;">※6文字以上の英数字を入力してください</small>
+            </div>
+            <button type="submit" class="btn">ログイン / 登録</button>
+          </form>
+          <p class="demo-info">※初めての方は入力した内容で自動登録されます</p>
+      </div>
+    </div>
+
+      <!-- メイン（カレンダー）画面 -->
+      <section id="main-view" class="view">
+        <header class="top-bar">
+          <div class="top-bar-left">
+            <button id="logout-btn" class="text-btn">ログアウト</button>
+          </div>
+          <div class="top-bar-right">
+            <span id="current-user-label"></span>
+          </div>
+        </header>
+
+        <main class="layout">
+          <section class="calendar-section">
+            <div class="month-header">
+              <button id="prev-month" class="icon-btn" aria-label="前の月へ">&#9664;</button>
+              <h2 id="month-label"></h2>
+              <button id="next-month" class="icon-btn" aria-label="次の月へ">&#9654;</button>
+            </div>
+
+            <div class="summary">
+              <span id="month-total-label">今月の合計金額: ¥0</span>
+            </div>
+
+            <div class="calendar">
+              <div class="calendar-header">
+                <div>日</div>
+                <div>月</div>
+                <div>火</div>
+                <div>水</div>
+                <div>木</div>
+                <div>金</div>
+                <div>土</div>
+              </div>
+              <div id="calendar-body" class="calendar-body"></div>
+            </div>
+          </section>
+
+          <section class="detail-section">
+            <div class="card">
+              <h3 id="selected-date-label">日付を選択してください</h3>
+              <ul id="meal-list" class="meal-list"></ul>
+
+              <h4>この日のごはんを追加</h4>
+              <form id="meal-form" class="meal-form">
+                <label class="field">
+                  <span>ごはんメモ</span>
+                  <input type="text" id="meal-title" placeholder="例：ラーメン、家でカレー" required />
+                </label>
+
+                <div class="field-group">
+                  <label class="field">
+                    <span>時間帯</span>
+                    <select id="meal-period"> 
+                      <option value="朝食">朝食 ☀️</option>
+                      <option value="昼食">昼食 🍱</option>
+                      <option value="夕食">夕食 🌙</option>
+                      <option value="間食">間食 🍰</option>
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    <span>区分</span>
+                    <select id="meal-type">
+                      <option value="外食">外食</option>
+                      <option value="自炊">自炊</option>
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    <span>金額</span>
+                    <input type="number" id="meal-cost" min="0" step="10" value="0" style="width: 80px;" />
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span>ひとことメモ（任意）</span>
+                  <textarea id="meal-note" rows="2" placeholder="味の感想や一緒に食べた人など"></textarea>
+                </label>
+
+                <label class="field">
+                  <span>写真（任意・この端末にのみ保存）</span>
+                  <input type="file" id="meal-photo" accept="image/*" capture="environment" />
+                  <span class="hint">スマホの場合はカメラが起動することがあります</span>
+                </label>
+
+                <button type="submit" class="primary-btn full-width">この日に追加</button>
+              </form>
+            </div>
+          </section>
+        </main>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+  </body>
+  </html>
